@@ -2,7 +2,8 @@
 // CONFIGURACIÓN — Editá estas dos líneas antes de publicar
 // ============================================================================
 const EMAIL_DESTINO = "tu-correo-destino@gmail.com"; // <-- Poné acá el mail fijo donde enviás las consultas
-const NOMBRE_HOJA = ""; // <-- Opcional: dejalo vacío "" para usar la primera hoja, o poné el nombre exacto de la pestaña (ej: "Seguimiento")
+const HOJA_PRECALIFICADOS = "Precalificados"; // <-- Hoja cuando solo guardás (sin enviar mail)
+const HOJA_EN_EVALUACION = "En evaluación";   // <-- Hoja cuando enviás por Gmail
 
 // ============================================================================
 // NO HACE FALTA EDITAR DEBAJO DE ESTA LÍNEA
@@ -23,17 +24,18 @@ function doPost(e) {
 
     const resultados = [];
 
-    // 1. Guardar en Google Sheets
+    // 1. Guardar en Google Sheets (según si se envía por Gmail o solo se guarda)
     if (guardarSheet) {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
-      const sheet = NOMBRE_HOJA ? ss.getSheetByName(NOMBRE_HOJA) : ss.getSheets()[0];
+      const nombreHojaDestino = enviarMail ? HOJA_EN_EVALUACION : HOJA_PRECALIFICADOS;
+      const sheet = ss.getSheetByName(nombreHojaDestino);
       if (!sheet) {
-        throw new Error("No se encontró la hoja: " + NOMBRE_HOJA);
+        throw new Error("No se encontró la hoja: " + nombreHojaDestino);
       }
 
       const fechaHoy = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy");
       sheet.appendRow([fechaHoy, nombre, dni, telefono, wsp]);
-      resultados.push("Guardado en Sheet");
+      resultados.push("Guardado en '" + nombreHojaDestino + "'");
     }
 
     // 2. Enviar por Gmail
