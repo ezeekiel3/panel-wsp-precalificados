@@ -86,16 +86,20 @@ document.addEventListener("paste", (e) => {
 
 function handleFiles(fileList) {
   for (const file of fileList) {
-    if (!file.type.startsWith("image/")) continue;
+    const isImage = file.type.startsWith("image/");
+    const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    if (!isImage && !isPdf) continue;
+
     const reader = new FileReader();
     reader.onload = (ev) => {
       const dataUrl = ev.target.result;
       const base64 = dataUrl.split(",")[1];
       attachedImages.push({
-        name: file.name || `imagen_${attachedImages.length + 1}.png`,
-        mimeType: file.type,
+        name: file.name || (isPdf ? `archivo_${attachedImages.length + 1}.pdf` : `imagen_${attachedImages.length + 1}.png`),
+        mimeType: isPdf ? "application/pdf" : file.type,
         dataBase64: base64,
-        dataUrl
+        dataUrl,
+        isPdf
       });
       renderPreviews();
     };
@@ -105,12 +109,21 @@ function handleFiles(fileList) {
 
 function renderPreviews() {
   previewList.innerHTML = "";
-  attachedImages.forEach((img, index) => {
+  attachedImages.forEach((file, index) => {
     const item = document.createElement("div");
     item.className = "preview-item";
 
-    const imageEl = document.createElement("img");
-    imageEl.src = img.dataUrl;
+    if (file.isPdf) {
+      const pdfEl = document.createElement("div");
+      pdfEl.className = "preview-pdf";
+      pdfEl.textContent = "PDF\n" + file.name.slice(0, 12);
+      pdfEl.title = file.name;
+      item.appendChild(pdfEl);
+    } else {
+      const imageEl = document.createElement("img");
+      imageEl.src = file.dataUrl;
+      item.appendChild(imageEl);
+    }
 
     const removeBtn = document.createElement("button");
     removeBtn.type = "button";
@@ -121,7 +134,6 @@ function renderPreviews() {
       renderPreviews();
     });
 
-    item.appendChild(imageEl);
     item.appendChild(removeBtn);
     previewList.appendChild(item);
   });

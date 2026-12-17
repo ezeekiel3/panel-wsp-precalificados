@@ -9,6 +9,12 @@ const HOJA_EN_EVALUACION = "En evaluación";   // <-- Hoja cuando enviás por Gm
 // NO HACE FALTA EDITAR DEBAJO DE ESTA LÍNEA
 // ============================================================================
 
+// Ejecutá esta función UNA VEZ desde el editor de Apps Script para autorizar permisos de Sheets y Gmail
+function autorizarPermisos() {
+  SpreadsheetApp.getActiveSpreadsheet().getName();
+  GmailApp.getAliases();
+}
+
 function doPost(e) {
   try {
     const raw = e.postData && e.postData.contents ? e.postData.contents : "{}";
