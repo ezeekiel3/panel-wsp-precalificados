@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel WSP</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Panel Precalificados</h1>
+      <button id="toggleConfigBtn" class="icon-btn" title="Configuración">⚙️</button>
+    </header>
+
+    <section id="configSection" class="config-card hidden">
+      <h2>Configuración del Perfil</h2>
+      <label for="webAppUrl">URL de Google Apps Script</label>
+      <input type="url" id="webAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+
+      <label for="wspName">Nombre de este WhatsApp</label>
+      <input type="text" id="wspName" placeholder="Ej: WSP 1, WSP Ventas..." />
+
+      <button id="saveConfigBtn" class="btn btn-secondary">Guardar Configuración</button>
+    </section>
+
+    <form id="consultaForm" class="form">
+      <div class="badge-row">
+        <span class="wsp-badge" id="wspBadge">WSP: Sin configurar</span>
+      </div>
+
+      <label for="dni">DNI *</label>
+      <input type="text" id="dni" required placeholder="Ej: 35123456" autocomplete="off" />
+
+      <label for="nombre">Nombre y Apellido *</label>
+      <input type="text" id="nombre" required placeholder="Ej: Juan Pérez" autocomplete="off" />
+
+      <label for="telefono">Teléfono</label>
+      <input type="text" id="telefono" placeholder="Ej: 11 5555-4444" autocomplete="off" />
+
+      <label>Imágenes para Gmail (opcional)</label>
+      <div id="dropZone" class="drop-zone" tabindex="0">
+        <p>Arrastrá imágenes acá, hacé clic para elegir, o pegá con <strong>Ctrl+V</strong></p>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+      </div>
+      <div id="previewList" class="preview-list"></div>
+
+      <div class="actions">
+        <button type="submit" id="sendAllBtn" class="btn btn-primary">
+          Guardar en Sheet + Enviar Mail
+        </button>
+        <button type="button" id="saveSheetOnlyBtn" class="btn btn-outline">
+          Solo Guardar en Sheet
+        </button>
+      </div>
+    </form>
+
+    <div id="statusMsg" class="status hidden"></div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

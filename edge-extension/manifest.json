@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Panel WSP - Precalificados",
+  "version": "1.0.0",
+  "description": "Panel lateral para cargar precalificados a Google Sheets y enviar consultas por Gmail.",
+  "permissions": ["sidePanel", "storage"],
+  "action": {
+    "default_title": "Abrir Panel WSP"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
