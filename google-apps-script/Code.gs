@@ -33,8 +33,9 @@ function doPost(e) {
         throw new Error("No se encontró la hoja: " + nombreHojaDestino);
       }
 
-      const fechaHoy = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy");
-      sheet.appendRow([fechaHoy, nombre, dni, telefono, wsp]);
+      const fechaHora = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm");
+      // Columnas: Fecha | Nombre y Apellido | Documento | Celular | Estado | Observaciones | Celular/CBU
+      sheet.appendRow([fechaHora, nombre, dni, telefono, "Paso2", "", wsp]);
       resultados.push("Guardado en '" + nombreHojaDestino + "'");
     }
 
